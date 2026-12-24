@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>慈元宮母堂</title>
+<meta name="description" content="梨山靈山慈元宮母堂 — 主祀驪山老母，道教文化的靈山勝境。單頁捲動式介紹網站（範例內容待補）。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="梨山靈山慈元宮母堂 驪山老母 道教文化 宮廟介紹">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@300;400;600&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --paper:#F4EFE3;
+  --paper-2:#EDE6D4;
+  --ink:#262019;
+  --ink-muted:#5A4F3F;
+  --ink-subtle:#8C7E66;
+  --mist:#E9E2D2;
+  --mist-deep:#DCD2BE;
+  --gold:#A9873F;
+  --gold-deep:#8A6C2E;
+  --vermilion:#B03A2E;
+  --line:rgba(38,32,25,.14);
+  --shadow:rgba(38,32,25,.08);
+  --font-brush:"Ma Shan Zheng","LXGW WenKai TC","Noto Serif TC",serif;
+  --font-kai:"LXGW WenKai TC","Noto Serif TC",serif;
+  --font-serif:"Noto Serif TC","LXGW WenKai TC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-serif);
+  font-weight:400;
+  line-height:1.85;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:10;
+}
+::selection{background:var(--gold);color:var(--paper)}
+h1,h2,h3{font-family:var(--font-kai);font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto}
+
+/* 紙紋噪點 */
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:9999;
+  opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 導覽 ---------- */
+.nav{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
+  background:color-mix(in srgb,var(--paper) 86%,transparent);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--font-kai);font-weight:700;font-size:1.18rem;letter-spacing:.06em;display:flex;align-items:center;gap:.5rem}
+.brand .dot{width:9px;height:9px;background:var(--vermilion);transform:rotate(45deg);flex:none}
+.nav-links{display:flex;gap:2rem;list-style:none;margin:0;padding:0}
+.nav-links a{font-family:var(--font-kai);font-size:.95rem;letter-spacing:.08em;color:var(--ink-muted);padding:.3rem 0;position:relative;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--gold);transition:right .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink)}
+.nav-links a:hover::after,.nav-links a.active::after{right:0}
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;width:40px;height:40px;padding:0}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:.3s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- 首圖 ---------- */
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:center;overflow:hidden}
+.hero-scene{position:absolute;inset:0;z-index:0}
+.hero-scene svg{width:100%;height:100%;display:block}
+.hero-inner{position:relative;z-index:2;width:100%;padding-block:120px 80px}
+.eyebrow{font-family:var(--font-kai);font-size:.82rem;letter-spacing:.32em;color:var(--gold);display:flex;align-items:center;gap:.75rem;margin-bottom:1.4rem}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.hero h1{font-family:var(--font-brush);font-weight:400;font-size:clamp(2.7rem,8vw,5.4rem);letter-spacing:.04em;color:var(--ink);line-height:1.15;margin-bottom:1.4rem}
+.hero-sub{font-size:1.12rem;color:var(--ink-muted);max-width:34em;margin-bottom:2.6rem}
+.cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-kai);font-size:1rem;letter-spacing:.08em;padding:.78rem 1.9rem;border-radius:4px;transition:all .25s;border:1px solid transparent}
+.btn-primary{background:var(--gold);color:var(--paper)}
+.btn-primary:hover{background:var(--gold-deep);transform:translateY(-1px)}
+.btn-ghost{border-color:var(--gold);color:var(--gold-deep);background:transparent}
+.btn-ghost:hover{background:var(--gold);color:var(--paper)}
+.hero-poem{position:absolute;right:clamp(16px,6vw,80px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--font-brush);font-size:1.5rem;color:var(--ink-subtle);letter-spacing:.18em;line-height:2;opacity:.75;user-select:none}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.4rem;color:var(--ink-subtle);font-size:.72rem;letter-spacing:.22em}
+.scroll-hint .line{width:1px;height:38px;background:linear-gradient(var(--gold),transparent);animation:drop 2.2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 雲霧 */
+.mist-band{animation:drift 22s ease-in-out infinite alternate}
+.mist-band:nth-child(2){animation-duration:30s;animation-delay:-9s}
+@keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+
+/* ---------- 區塊 ---------- */
+section{position:relative}
+.sec{padding-block:clamp(72px,11vw,140px)}
+.sec-alt{background:var(--paper-2)}
+.sec-head{margin-bottom:clamp(2.2rem,5vw,3.6rem)}
+.sec-kicker{font-family:var(--font-kai);font-size:.8rem;letter-spacing:.3em;color:var(--gold);margin-bottom:.6rem;display:flex;align-items:center;gap:.6rem}
+.sec-kicker::before{content:"";width:26px;height:1px;background:var(--gold)}
+.sec-title{font-size:clamp(1.9rem,4.5vw,2.7rem);color:var(--ink);letter-spacing:.03em}
+.sec-lead{color:var(--ink-muted);font-size:1.1rem;max-width:36em;margin-top:1.2rem}
+
+/* 卡片 */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:1rem}
+.card{background:var(--paper);border:1px solid var(--mist);border-radius:8px;padding:2rem 1.8rem;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-4px);border-color:var(--mist-deep)}
+.card h3{font-size:1.3rem;margin-bottom:.9rem;color:var(--ink)}
+.card h3 .num{font-family:var(--font-serif);font-weight:300;color:var(--ink-subtle);margin-right:.4rem}
+.card p{color:var(--ink-muted);font-size:.98rem}
+
+/* 待補標記 */
+.todo{color:var(--ink-subtle);border-bottom:1px dashed var(--gold);cursor:help}
+
+/* 主神 兩欄 */
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,4.5rem);align-items:center}
+.deity-text p{margin-bottom:1.2rem;color:var(--ink-muted)}
+.deity-figure{position:relative;display:flex;align-items:center;justify-content:center;min-height:320px}
+.deity-glyph{font-family:var(--font-brush);font-size:clamp(9rem,20vw,15rem);line-height:1;color:var(--mist-deep);position:relative;z-index:1;user-select:none}
+.deity-figure::before{content:"";position:absolute;width:min(320px,70vw);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(217,196,150,.22),transparent 70%)}
+.deity-caption{position:absolute;z-index:2;right:0;bottom:0;font-family:var(--font-kai);color:var(--ink-subtle);font-size:.85rem;letter-spacing:.15em;writing-mode:vertical-rl}
+
+/* 文化 條列 */
+.culture-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:1.2rem}
+.culture-item{border-top:1px solid var(--line);padding:1.8rem .2rem .4rem}
+.culture-item .term{font-family:var(--font-brush);font-size:2.4rem;line-height:1;color:var(--gold);margin-bottom:1rem}
+.culture-item h3{font-size:1.1rem;margin-bottom:.6rem;color:var(--ink)}
+.culture-item p{color:var(--ink-muted);font-size:.95rem}
+
+/* 參拜 資訊 */
+.visit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:1rem}
+.visit-card{background:var(--paper);border:1px solid var(--mist);border-radius:8px;padding:1.9rem 1.8rem}
+.visit-card h3{font-size:1.2rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem;color:var(--ink)}
+.visit-card h3::before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex:none}
+.visit-card p,.visit-card li{color:var(--ink-muted);font-size:.98rem}
+.visit-card ul{margin:.5rem 0 0;padding-left:1.2rem}
+.visit-card li{margin-bottom:.4rem}
+
+/* 交通 聯絡 */
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:1rem}
+.contact-card{background:var(--paper);border:1px solid var(--mist);border-radius:8px;padding:1.9rem 1.8rem;display:flex;flex-direction:column}
+.contact-card h3{font-size:1.2rem;margin-bottom:.6rem;color:var(--ink)}
+.contact-card p{color:var(--ink-muted);font-size:.98rem}
+.contact-card .val{font-family:var(--font-kai);font-size:1.25rem;color:var(--ink);margin-top:.2rem}
+.note-card{grid-column:1/-1;background:var(--paper-2);border:1px dashed var(--mist-deep);border-radius:8px;padding:1.4rem 1.6rem;color:var(--ink-subtle);font-size:.95rem}
+
+/* 印章 */
+.seal{background:var(--vermilion);color:#F7EEE3;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.7rem .42rem;line-height:1.15;font-family:var(--font-kai);font-weight:700;font-size:1.05rem;transform:rotate(-6deg);box-shadow:inset 0 0 0 2px rgba(247,238,227,.55);user-select:none;flex:none}
+
+/* 頁尾 */
+footer{border-top:1px solid var(--line);padding-block:3.5rem 4rem;text-align:center;background:var(--paper)}
+.footer-seal{display:flex;justify-content:center;margin-bottom:1.4rem}
+footer .fname{font-family:var(--font-kai);font-weight:700;font-size:1.3rem;letter-spacing:.08em;margin-bottom:.4rem}
+footer .fmotto{font-family:var(--font-kai);color:var(--ink-subtle);font-size:.95rem;letter-spacing:.2em;margin-bottom:1.6rem}
+footer .fnote{color:var(--ink-subtle);font-size:.82rem;max-width:40em;margin:0 auto;line-height:1.7}
+
+/* 捲動顯現 */
+html.revealable [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+html.revealable [data-reveal].is-in{opacity:1;transform:none}
+html.revealable [data-reveal][data-delay="1"]{transition-delay:.12s}
+html.revealable [data-reveal][data-delay="2"]{transition-delay:.24s}
+html.revealable [data-reveal][data-delay="3"]{transition-delay:.36s}
+
+/* ---------- 響應式 ---------- */
+@media (max-width:900px){
+  .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:.5rem 0;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.3s}
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+  .nav-links li{width:100%}
+  .nav-links a{display:block;padding:.9rem max(24px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--mist)}
+  .nav-toggle{display:block}
+  .hero-poem{display:none}
+  .card-grid,.culture-list,.visit-grid,.contact-grid{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr;gap:2rem}
+  .deity-figure{min-height:240px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .hero{min-height:min(100svh,760px)}
+  .hero-inner{padding-block:100px 70px}
+  .btn{padding:.7rem 1.5rem}
+  .deity-glyph{font-size:8rem}
+}
+
+/* 減動態 */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .mist-band{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="nav-inner wrap" style="padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))">
+    <a class="brand" href="#home"><span class="dot"></span>梨山靈山慈元宮母堂</a>
+    <button class="nav-toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">首頁</a></li>
+      <li><a href="#about">關於</a></li>
+      <li><a href="#deity">主神</a></li>
+      <li><a href="#culture">文化</a></li>
+      <li><a href="#visit">參拜</a></li>
+      <li><a href="#contact">交通聯絡</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F4EFE3"/>
+          <stop offset=".55" stop-color="#F0E9DA"/>
+          <stop offset="1" stop-color="#E7DCC4"/>
+        </linearGradient>
+        <filter id="blurFar" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="blurMid" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>
+        <filter id="blurMist" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
+      </defs>
+      <rect width="1440" height="900" fill="url(#sky)"/>
+      <circle class="sun" cx="1100" cy="300" r="118" fill="#EAD7A8" opacity=".9"/>
+      <circle class="sun" cx="1100" cy="300" r="160" fill="#EAD7A8" opacity=".28"/>
+      <path id="ridge-far" fill="#DCD2BD" filter="url(#blurFar)"/>
+      <path id="ridge-mid" fill="#BCB096" filter="url(#blurMid)"/>
+      <path id="ridge-near" fill="#8F8168"/>
+      <g fill="#F4EFE3" filter="url(#blurMist)">
+        <rect class="mist-band" x="-120" y="700" width="720" height="140" opacity=".6"/>
+        <rect class="mist-band" x="700" y="640" width="820" height="180" opacity=".5"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-inner wrap" style="padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))">
+    <p class="eyebrow">道教文化 · 梨山勝境</p>
+    <h1>梨山靈山<br>慈元宮母堂</h1>
+    <p class="hero-sub">主祀驪山老母，於雲霧繚繞的梨山之上，禮敬自然、修身養性，傳承道教文化。</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#about">認識宮廟</a>
+      <a class="btn btn-ghost" href="#visit">參拜資訊</a>
+    </div>
+  </div>
+
+  <p class="hero-poem" aria-hidden="true">山不在高　有仙則名</p>
+  <div class="scroll-hint" aria-hidden="true">
+    <span>向下探索</span>
+    <span class="line"></span>
+  </div>
+</header>
+
+<main>
+  <!-- 關於宮廟 -->
+  <section class="sec" id="about">
+    <div class="wrap" style="padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))">
+      <div class="sec-head" data-reveal>
+        <p class="sec-kicker">緣起 · 沿革 · 現況</p>
+        <h2 class="sec-title">關於宮廟</h2>
+        <p class="sec-lead">梨山靈山慈元宮母堂，主祀驪山老母。<span class="todo">【待補：宮廟創建年代與緣起，例如由哪位先賢發願、何時落成。】</span></p>
+      </div>
+      <div class="card-grid">
+        <div class="card" data-reveal data-delay="1">
+          <h3><span class="num">壹</span>緣起</h3>
+          <p><span class="todo">【待補：建廟緣起、發心者與其故事。】</span></p>
+        </div>
+        <div class="card" data-reveal data-delay="2">
+          <h3><span class="num">貳</span>沿革</h3>
+          <p><span class="todo">【待補：重要年度、擴建與修繕記事。】</span></p>
+        </div>
+        <div class="card" data-reveal data-delay="3">
+          <h3><span class="num">參</span>現況</h3>
+          <p><span class="todo">【待補：今日宮務、例行法會與社群活動。】</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主神 · 驪山老母 -->
+  <section class="sec sec-alt" id="deity">
+    <div class="wrap" style="padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))">
+      <div class="sec-head" data-reveal>
+        <p class="sec-kicker">主祀神明</p>
+        <h2 class="sec-title">主神 · 驪山老母</h2>
+      </div>
+      <div class="two-col">
+        <div class="deity-text" data-reveal>
+          <p>「驪山老母」為道教與民間信仰所尊崇的女神，相傳居於驪山，德配天地、教化群生，或與上古女媧氏相聯繫，被奉為母性與慈愛的象徵。</p>
+          <p>民間多稱「老母」，於宮廟中受信眾敬拜，祈求平安、順遂與庇佑。</p>
+          <p><span class="todo">【待補：本宮對驪山老母的祀典、聖誕日與相關儀軌。】</span></p>
+        </div>
+        <div class="deity-figure" data-reveal data-delay="1" aria-hidden="true">
+          <span class="deity-glyph">驪</span>
+          <span class="deity-caption">驪山老母 · 慈元宮</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 道教文化 -->
+  <section class="sec" id="culture">
+    <div class="wrap" style="padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))">
+      <div class="sec-head" data-reveal>
+        <p class="sec-kicker">道教文化</p>
+        <h2 class="sec-title">以「道」為本</h2>
+        <p class="sec-lead">道教崇尚自然、清靜無為，追求人與天地萬物的和諧。以下數則，為道教文化的基本概念。</p>
+      </div>
+      <div class="culture-list">
+        <div class="culture-item" data-reveal>
+          <span class="term">道</span>
+          <h3>萬物之本源</h3>
+          <p>無形無名，卻化生天地，為萬物運行的根本規律。</p>
+        </div>
+        <div class="culture-item" data-reveal data-delay="1">
+          <span class="term">德</span>
+          <h3>道之顯現</h3>
+          <p>道落實於品性與行為，德者得也，修身以合道。</p>
+        </div>
+        <div class="culture-item" data-reveal data-delay="2">
+          <span class="term">無為</span>
+          <h3>順應自然</h3>
+          <p>不妄為、不強求，順物之性而行。</p>
+        </div>
+        <div class="culture-item" data-reveal>
+          <span class="term">自然</span>
+          <h3>天地自有其道</h3>
+          <p>四時運行不忒，人當效法其常而不違。</p>
+        </div>
+        <div class="culture-item" data-reveal data-delay="1">
+          <span class="term">陰陽</span>
+          <h3>對立而相成</h3>
+          <p>陰陽相推，萬物生生不息之理。</p>
+        </div>
+        <div class="culture-item" data-reveal data-delay="2">
+          <span class="term">天人合一</span>
+          <h3>人與天地相參</h3>
+          <p>修身養性，返本還源，以合於自然之道。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 參拜資訊 -->
+  <section class="sec sec-alt" id="visit">
+    <div class="wrap" style="padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))">
+      <div class="sec-head" data-reveal>
+        <p class="sec-kicker">參拜指引</p>
+        <h2 class="sec-title">參拜資訊</h2>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-card" data-reveal>
+          <h3>參拜時間</h3>
+          <p><span class="todo">【待補：每日開放／參拜時段。】</span></p>
+        </div>
+        <div class="visit-card" data-reveal data-delay="1">
+          <h3>參拜禮儀</h3>
+          <ul>
+            <li>入殿參拜，先整衣冠、靜心屏氣。</li>
+            <li>點香三炷，依序敬拜天公、主神與諸神。</li>
+            <li>衣著整潔、入殿不喧嘩，供品以素果為宜。</li>
+          </ul>
+          <p style="margin-top:.6rem"><span class="todo">【待補：本宮具體參拜順序與規範。】</span></p>
+        </div>
+        <div class="visit-card" data-reveal>
+          <h3>供品與注意事項</h3>
+          <p><span class="todo">【待補：如是否需預約、供品規定、攝影限制等。】</span></p>
+        </div>
+        <div class="visit-card" data-reveal data-delay="1">
+          <h3>例行法會</h3>
+          <p><span class="todo">【待補：年度重要法會、節慶與時間。】</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交通與聯絡 -->
+  <section class="sec" id="contact">
+    <div class="wrap" style="padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))">
+      <div class="sec-head" data-reveal>
+        <p class="sec-kicker">交通 · 聯絡</p>
+        <h2 class="sec-title">交通與聯絡</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card" data-reveal>
+          <h3>地址</h3>
+          <p class="val"><span class="todo">【待補：臺中市和平區梨山里⋯詳細門牌】</span></p>
+        </div>
+        <div class="contact-card" data-reveal data-delay="1">
+          <h3>聯絡電話</h3>
+          <p class="val"><span class="todo">【待補：宮方聯絡電話】</span></p>
+        </div>
+        <div class="contact-card" data-reveal>
+          <h3>開放時間</h3>
+          <p class="val"><span class="todo">【待補：對外開放時段】</span></p>
+        </div>
+        <div class="contact-card" data-reveal data-delay="1">
+          <h3>交通方式</h3>
+          <p>梨山位於臺中市和平區，可由臺８線（中橫公路）前往。<span class="todo">【待補：詳細交通指引、大眾運輸路線與停車資訊。】</span></p>
+        </div>
+        <div class="note-card" data-reveal>
+          本頁目前為範例內容，宮廟資訊（歷史、地址、電話、相片等）待宮方補齊後更新。
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))">
+    <div class="footer-seal"><span class="seal" aria-hidden="true">慈<br>元<br>宮</span></div>
+    <p class="fname">梨山靈山慈元宮母堂</p>
+    <p class="fmotto">道教文化 · 靜心禮敬</p>
+    <p class="fnote">© 2026 梨山靈山慈元宮母堂　<span class="todo">【待補：聯絡資訊】</span><br>本網頁為靜態展示頁，內容範例待補。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 捲動顯現（尊重減動態與無 IntersectionObserver）
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if(!reduced && 'IntersectionObserver' in window && targets.length){
+    document.documentElement.classList.add('revealable');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    targets.forEach(function(t){ io.observe(t); });
+  }
+
+  // 程序化水墨山巒
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function ridge(seed, baseY, amp, harmonics){
+    var rnd = mulberry32(seed), W=1440, H=900, step=12, waves=[], k, x, y, d;
+    for(k=0;k<harmonics;k++){ waves.push({p:rnd()*6.2832, f:1.1*(k+1)+rnd()*0.6, a:1/(k+1)}); }
+    d = 'M0 '+H;
+    for(x=0;x<=W;x+=step){
+      y = baseY;
+      for(k=0;k<waves.length;k++){ y += Math.sin((x/W)*waves[k].f*6.2832 + waves[k].p) * amp * waves[k].a; }
+      y += (rnd()-0.5)*amp*0.34;
+      d += 'L'+x+' '+y.toFixed(1);
+    }
+    return d+'L'+W+' '+H+'Z';
+  }
+  function setD(id, d){ var el=document.getElementById(id); if(el) el.setAttribute('d', d); }
+  setD('ridge-far', ridge(11, 560, 90, 3));
+  setD('ridge-mid', ridge(27, 645, 130, 4));
+  setD('ridge-near', ridge(43, 722, 170, 5));
+
+  // 行動版導覽開關
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  if(toggle && links){
+    toggle.addEventListener('click', function(){
+      var open = links.classList.toggle('open');
+      toggle.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    links.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){ links.classList.remove('open'); toggle.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+    });
+  }
+
+  // 目前區塊高亮
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#'+e.target.id); });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ spy.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
