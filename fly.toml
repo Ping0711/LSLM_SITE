@@ -1,0 +1,9 @@
+app = "lishan-ciyuan-temple"
+primary_region = "nrt"
+
+[vm]
+  memory = "256"
+
+[http_service]
+  internal_port = 80
+  force_https = true
